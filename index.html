@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetPulse | Real-Time Network Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">⌁</span><div><b>NetPulse</b><small>NETWORK INTELLIGENCE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="#dashboard">▦ &nbsp; Dashboard</a>
+    <a class="nav" href="#analytics">◷ &nbsp; Live Analytics</a>
+    <a class="nav" href="#alerts">⚑ &nbsp; Alerts</a>
+    <a class="nav" href="#history">▤ &nbsp; History</a>
+    <div class="side-note"><span class="pulse"></span> Local device monitoring</div>
+    <div class="sidebar-footer">Student project demo<br><span>NetPulse v1.0</span></div>
+  </aside>
+  <main class="main" id="dashboard">
+    <header class="topbar"><div><div class="eyebrow">NETWORK OPERATIONS / OVERVIEW</div><h1>Real-Time Monitoring</h1><p>Live network activity from this computer.</p></div>
+      <div class="top-actions"><span class="live-pill"><i></i> LIVE</span><button id="stopBtn" class="btn secondary">Stop stream</button><button id="startBtn" class="btn primary">Start stream</button></div>
+    </header>
+    <section class="status-strip"><div><span class="status-dot"></span><b id="stateText">Connecting...</b><small id="hostText">Detecting device</small></div><div class="updated">Last update <b id="updatedAt">—</b></div></section>
+    <section class="metrics">
+      <article class="metric-card"><div class="metric-top"><span>DOWNLOAD SPEED</span><span class="metric-icon blue">↓</span></div><div class="metric-value"><strong id="download">0.00</strong><em>KB/s</em></div><div class="metric-foot">Incoming network traffic</div></article>
+      <article class="metric-card"><div class="metric-top"><span>UPLOAD SPEED</span><span class="metric-icon violet">↑</span></div><div class="metric-value"><strong id="upload">0.00</strong><em>KB/s</em></div><div class="metric-foot">Outgoing network traffic</div></article>
+      <article class="metric-card"><div class="metric-top"><span>TOTAL RECEIVED</span><span class="metric-icon green">↓</span></div><div class="metric-value"><strong id="received">0.00</strong><em>MB</em></div><div class="metric-foot">Since device counters started</div></article>
+      <article class="metric-card"><div class="metric-top"><span>TOTAL SENT</span><span class="metric-icon orange">↑</span></div><div class="metric-value"><strong id="sent">0.00</strong><em>MB</em></div><div class="metric-foot">Since device counters started</div></article>
+    </section>
+    <section class="content-grid" id="analytics">
+      <article class="panel chart-panel"><div class="panel-head"><div><h2>Live bandwidth</h2><p>Download and upload throughput · last 60 samples</p></div><span class="tag">REAL TIME</span></div><canvas id="trafficChart"></canvas></article>
+      <article class="panel interface-panel"><div class="panel-head"><div><h2>Connection details</h2><p>Selected active interface</p></div><span class="network-symbol">⌁</span></div><div class="interface-name" id="interfaceName">—</div><div class="detail-row"><span>Device</span><b id="hostname">—</b></div><div class="detail-row"><span>Monitoring interval</span><b>1 second</b></div><div class="detail-row"><span>Data source</span><b>Local OS counters</b></div><div class="detail-row"><span>Storage</span><b>SQLite history</b></div></article>
+    </section>
+    <section class="panel alerts-panel" id="alerts"><div class="panel-head"><div><h2>Recent alerts</h2><p>Threshold-based network notifications</p></div><span class="tag neutral">SYSTEM EVENTS</span></div><div id="alertList" class="alert-list"><div class="empty">No alerts yet. Monitoring events will appear here.</div></div></section>
+    <section class="panel history-panel" id="history"><div class="panel-head"><div><h2>Recent measurements</h2><p>Latest saved samples from the local database</p></div><button id="refreshHistory" class="btn secondary small">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>TIME</th><th>INTERFACE</th><th>DOWNLOAD</th><th>UPLOAD</th><th>RECEIVED</th><th>SENT</th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="empty">Waiting for measurements...</td></tr></tbody></table></div></section>
+    <footer>NetPulse · Dynamic Data Streaming and Real-Time Monitoring System · Local educational demonstration</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
