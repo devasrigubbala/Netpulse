@@ -103,7 +103,12 @@ def monitor_loop():
                         {"message": message, "timestamp": data["timestamp"]}
                     )
         socketio.sleep(1)
-
+@app.get("/api/ping")
+def ping():
+    return jsonify({
+        "status": "success",
+        "message": "NetPulse browser connection is active"
+    })
 @app.route("/")
 def index():
     return render_template("index.html")
