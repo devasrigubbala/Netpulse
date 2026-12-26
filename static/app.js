@@ -125,7 +125,6 @@ socket.on("network_alert", data => {
     list.prepend(item);
 });
 
-
 // Load previously saved alerts
 async function loadSavedAlerts() {
     try {
