@@ -156,3 +156,17 @@ socket.on("network_alert", data => {
 
 // Load saved alerts when page opens
 loadSavedAlerts();
+async function checkBrowserConnection() {
+    try {
+        const response = await fetch("/api/ping");
+        const data = await response.json();
+
+        if (data.status === "success") {
+            console.log("NetPulse browser connection is active");
+        }
+    } catch (error) {
+        console.error("Browser connection failed:", error);
+    }
+}
+
+checkBrowserConnection();
