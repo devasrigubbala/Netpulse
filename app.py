@@ -104,12 +104,32 @@ def monitor_loop():
                     )
         socketio.sleep(1)
 @app.get("/api/ping")
+@app.get("/api/speed-test")
+def speed_test():
+    from flask import Response
+
+    size = 1024 * 1024  # 1 MB test data
+    return Response(
+        b"0" * size,
+        mimetype="application/octet-stream",
+        headers={"Cache-Control": "no-store"}
+    )
 def ping():
     return jsonify({
         "status": "success",
         "message": "NetPulse browser connection is active"
     })
 @app.route("/")
+@app.get("/api/speed-test")
+def speed_test():
+    from flask import Response
+
+    size = 1024 * 1024  # 1 MB test data
+    return Response(
+        b"0" * size,
+        mimetype="application/octet-stream",
+        headers={"Cache-Control": "no-store"}
+    )
 def index():
     return render_template("index.html")
 
