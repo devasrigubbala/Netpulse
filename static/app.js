@@ -192,7 +192,8 @@ async function runBrowserSpeedTest() {
 
         document.getElementById("browserSpeed").textContent =
     speed.toFixed(2);
-
+document.getElementById("stateText").textContent =
+    "Browser speed test completed";
     } catch (error) {
         console.error("Speed test error:", error);
     }
