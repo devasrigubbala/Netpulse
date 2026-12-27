@@ -15,8 +15,8 @@ monitor_lock = threading.Lock()
 previous = None
 latest = {"download_kbps": 0.0, "upload_kbps": 0.0, "received_mb": 0.0,
           "sent_mb": 0.0, "interface": "Loading", "timestamp": ""}
-ALERT_DOWNLOAD_KBPS = 5000.0
-ALERT_UPLOAD_KBPS = 3000.0
+ALERT_DOWNLOAD_KBPS = 0.1
+ALERT_UPLOAD_KBPS = 0.1
 
 def db():
     con = sqlite3.connect(DB_PATH, timeout=10)
