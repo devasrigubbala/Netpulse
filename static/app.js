@@ -170,3 +170,31 @@ async function checkBrowserConnection() {
 }
 
 checkBrowserConnection();
+async function runBrowserSpeedTest() {
+    const startTime = performance.now();
+
+    try {
+        const response = await fetch(
+            "/api/speed-test?t=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Speed test failed");
+        }
+
+        const data = await response.arrayBuffer();
+        const endTime = performance.now();
+
+        const seconds = (endTime - startTime) / 1000;
+        const mb = data.byteLength / (1024 * 1024);
+        const speed = (mb * 8) / seconds;
+
+        console.log("Browser Download Speed:", speed.toFixed(2), "Mbps");
+
+    } catch (error) {
+        console.error("Speed test error:", error);
+    }
+}
+
+runBrowserSpeedTest();
