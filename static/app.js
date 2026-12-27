@@ -190,7 +190,8 @@ async function runBrowserSpeedTest() {
         const mb = data.byteLength / (1024 * 1024);
         const speed = (mb * 8) / seconds;
 
-        console.log("Browser Download Speed:", speed.toFixed(2), "Mbps");
+        document.getElementById("browserSpeed").textContent =
+    speed.toFixed(2);
 
     } catch (error) {
         console.error("Speed test error:", error);
